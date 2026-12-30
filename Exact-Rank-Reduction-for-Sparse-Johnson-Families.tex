@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Exact rank reduction}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -40,7 +40,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -865,7 +865,7 @@ searches are recorded as values only. The supplied checks
 test consequences of this table, without certifying the input
 optima.
 
-The script \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/checks/sparse.py}{\texttt{sparse.py}} reconstructs the other half,
+The script \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/checks/sparse.py}{\texttt{sparse.py}} reconstructs the other half,
 adds the elementary rank-one and graph values through
 dimension twenty-two, and performs $5517823$ tests of
 Theorem~\ref{plus}, using $1\le t\le s$. All pass.
@@ -887,7 +887,7 @@ nine letters with $p=3$, $a=1$, $h=7$, $v=-7$.
 These tests illustrate the finite limitations of an
 asymptotic statement. They give no threshold for the
 theorems. Lean 4.34.1 checks $23$ declarations in
-\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/lean/Sparse.lean}{\texttt{Sparse.lean}} including the separate boundary
+\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/lean/Sparse.lean}{\texttt{Sparse.lean}} including the separate boundary
 inequalities, insertion accounting and trimming margins.
 The structural statements, the induction and the full
 theorems remain written proofs.
@@ -895,10 +895,10 @@ theorems remain written proofs.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -910,14 +910,11 @@ OpenAI Codex contributed substantially to the mathematical development, checking
 maximal number of adjacent pairs of edges}}, Acta Math. Acad.
 Sci. Hungar. \textbf{32} (1978), 97--120.
 \bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
-at positive density in the Kleitman--West problem}, companion
-preprint, 30 December 2026.
+at positive density in the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
-of signed orders at positive density}, companion preprint,
-30 December 2026.
+of signed orders at positive density}, \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Frequency} R. Gounder and S. Schmidt, \emph{The frequency
-of signed-order failures at every fixed rank}, companion
-preprint, 30 December 2026.
+of signed-order failures at every fixed rank}, \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Quadratic} R. Gounder and S. Schmidt,
 \href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{\emph{The Kleitman--West problem in a uniform quadratic range}},
 preprint, version 1.0.0, 30 December 2026.

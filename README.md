@@ -1,21 +1,25 @@
 # Exact rank reduction for sparse Johnson families
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/download/v1.0.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.bib) · [Download all files](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/download/v1.0.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/download/v1.1.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.bib) · [Download all files](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/download/v1.1.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families-source.zip)
 
 For fixed rank and all sufficiently large ground sizes, some family with the maximum number of induced edges in a Johnson graph has as many common elements as the size permits. Erasing these letters reduces the rank exactly. We also obtain superadditivity of the optimum with an added term equal to the smaller of the two sizes.
 
 The dimension threshold is asymptotic. The included computations exhibit smaller dimensions where exact rank reduction fails. The arguments use fixed-rank asymptotics and the companion papers on exact dense recursion, near-complete families and sparse insertion.
 
+## Changes in v1.1.0
+
+Links the sparse rank reduction to the revised dense and frequency results. [Previous edition](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The checks cover selected margin, dimension, boundary and insertion calculations. The structural proofs, the induction and the full statements remain written arguments.
 
-[Sparse.lean](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/lean/Sparse.lean) (23)
+[Sparse.lean](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/lean/Sparse.lean) (23)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/evidence/lean.txt) records 23 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.1.0/evidence/lean.txt) records 23 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 
