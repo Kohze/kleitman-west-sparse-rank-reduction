@@ -1,0 +1,62 @@
+{
+  "id": "Exact-Rank-Reduction-for-Sparse-Johnson-Families",
+  "title": "Exact rank reduction for sparse Johnson families",
+  "authors": [
+    {
+      "given-names": "Robin",
+      "family-names": "Gounder",
+      "affiliation": "Vaionex Corporation",
+      "email": "robin@vaionex.com"
+    },
+    {
+      "given-names": "Samuel",
+      "family-names": "Schmidt",
+      "affiliation": "Vaionex Corporation, Cornell University"
+    }
+  ],
+  "date": "2026-12-30",
+  "abstract": "For fixed rank and all sufficiently large ground sizes, some family with the maximum number of induced edges in a Johnson graph has as many common elements as the size permits. Erasing these letters reduces the rank exactly. We also obtain superadditivity of the optimum with an added term equal to the smaller of the two sizes.",
+  "scope": "The dimension threshold is asymptotic. The included computations exhibit smaller dimensions where exact rank reduction fails. The arguments use fixed-rank asymptotics and the companion papers on exact dense recursion, near-complete families and sparse insertion.",
+  "keywords": [
+    "Johnson graph",
+    "Kleitman–West problem",
+    "rank reduction",
+    "edge isoperimetry"
+  ],
+  "pages": 11,
+  "pdf": {
+    "path": "Exact-Rank-Reduction-for-Sparse-Johnson-Families.pdf",
+    "sha256": "00c036d5a098a2c85a80ff8b6362b48a5f43ba3114c199f70fd8ee3cd788a9ee",
+    "bytes": 282861
+  },
+  "tex": {
+    "path": "Exact-Rank-Reduction-for-Sparse-Johnson-Families.tex",
+    "sha256": "99e2ef10c41a83af06d109dd95f81d4678c360fb2faf38fab403ab0681762fde",
+    "bytes": 39947
+  },
+  "pdf_url": "https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/download/v1.0.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/download/v1.0.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.tex",
+  "repository": "https://github.com/Kohze/kleitman-west-sparse-rank-reduction",
+  "source_directory": "https://github.com/Kohze/kleitman-west-sparse-rank-reduction/tree/v1.0.0/",
+  "citation": "Exact-Rank-Reduction-for-Sparse-Johnson-Families.bib",
+  "release": "https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.0.0",
+  "version": "v1.0.0",
+  "status": "preprint",
+  "resource_type": "report",
+  "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
+  "formal_scope": "The checks cover selected margin, dimension, boundary and insertion calculations. The structural proofs, the induction and the full statements remain written arguments.",
+  "declarations": {
+    "Sparse": 23
+  },
+  "lean_sources": [
+    "https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/lean/Sparse.lean"
+  ],
+  "computations": [
+    "https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/checks/sparse.py"
+  ],
+  "evidence": [
+    "https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/evidence/lean.txt",
+    "https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/evidence/sparse.csv",
+    "https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/evidence/sparse.json"
+  ]
+}

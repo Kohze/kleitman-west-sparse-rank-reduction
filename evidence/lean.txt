@@ -1,0 +1,29 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+39fecd6e1974531d9ef4b0e08402bf906b42e8623b369f4f680704dcc6638555  Sparse.lean
+'Sparse.removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.groupCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.halfMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.linkSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.dimensionSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.scoreStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.leftSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.leftLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.rightSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.rightLargeFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.rightLargeSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.blockMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.mergedStars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.shiftedCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.initialLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.groupGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.groundShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.surplusWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.Sparse
+Exit status 0

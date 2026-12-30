@@ -1,0 +1,927 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={Exact rank reduction for sparse Johnson families}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exact rank reduction}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bad}{\mathcal B}
+\title{\vspace{-30pt}\bfseries\color{ink}Exact rank reduction for sparse Johnson families}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M_r(n,m)$ be the largest induced edge count at size $m$
+in the Johnson graph $J(n,r)$. For every fixed $r\ge3$
+and all sufficiently large $n$ we prove that
+$M_r(n,m)=M_{r-1}(n-1,m)$ for the entire range
+$0\le m\le\binom{n-1}{r-1}$. Thus there exists an optimum
+with a common element whenever a family of that size can
+have one. Iteration gives an optimum with the largest
+possible number of common elements.
+We also obtain superadditivity with the additive
+term $\min(s,t)$ for all feasible splits in every sufficiently
+large fixed-rank Johnson graph. A boundary calculation compares
+families close to consecutive unions of stars. It accounts for
+the dimension lost when pieces are moved to disjoint sets of
+vertices.
+\end{abstract}
+
+\section{Results}
+Write $e(X)$ for the number of unordered adjacent pairs of
+$r$-sets in $X\subseteq\binom{[n]}r$. Two sets are adjacent
+when one exchange takes one to the other. We call the sets
+words and the ground elements letters. Put
+\[
+ M_r(n,m)=\max_{|X|=m} e(X),\qquad V_r(n)=\binom nr.
+\]
+We work with fixed ranks and sequential asymptotics throughout.
+A star consists of all words containing a specified letter.
+
+\begin{theorem}\label{reduction}
+Fix $r>d\ge2$. For $0\le m=o(n^d)$ one has eventually
+\[
+ M_r(n,m)=M_d(n-r+d,m).
+\]
+In particular some maximizing family has $r-d$ common letters.
+\end{theorem}
+The lower bound follows by prescribing the letters.
+The sparse assertion yields the following full range result.
+
+\begin{corollary}\label{full}
+For fixed $r>d\ge1$ and all sufficiently large $n$,
+\[
+ M_r(n,m)=M_d(n-r+d,m)
+ \qquad\left(0\le m\le\binom{n-r+d}d\right).
+\]
+\end{corollary}
+\begin{proof}
+It suffices to take $d=r-1$ and iterate. For $r=2$ use
+a full star or part of one, which gives a clique. For
+$r\ge3$ take a sequence of putative exceptions with
+$m/\binom{n-1}{r-1}$ tending to a limit. At zero apply
+Theorem~\ref{reduction}. In the interior, apply
+\cite[Theorem 1]{Dense} to the family complement in the
+last binomial interval. It contains a complete family on
+$n-1$ letters, so the original family lies in a star.
+At limit one the same conclusion follows from
+\cite[Theorem 3]{Rows} applied to the complement, whose
+size is at least $\binom{n-1}r$ and differs from it by
+$o(n^{r-1})$. Any family contained in a star induces the
+same graph on erasing its common letter.
+\end{proof}
+The corollary concerns existence. It does not assert a
+common letter for every optimizer.
+
+\begin{theorem}\label{plus}
+For every fixed $d\ge1$ and all sufficiently large $w$,
+whenever $s,t\ge0$ and $s+t\le V_d(w)$,
+\[
+ M_d(w,s+t)\ge M_d(w,s)+M_d(w,t)+\min(s,t).
+\]
+\end{theorem}
+
+At $d=2$ Theorem~\ref{reduction} follows from the uniform
+quadratic range in \cite{Quadratic}. At the smaller end of the
+graph problem the answer is the lexicographic value
+\cite{AK}. At higher ranks the reduction keeps the entire
+lower-rank optimization. The target is exact, including sizes
+that differ from an integer number of stars by very few words.
+Zeng's fixed-rank asymptotics \cite{Zeng} are a first-order
+input. We use the dense recursion and exact nesting results of
+\cite{Dense,Rows}. Our argument benefits from the sparse
+insertion method of \cite{Frequency}. It avoids any
+assumption that a greedy order optimizes all links.
+
+\paragraph{Example.}
+At rank five and $m$ of order $n^2$, the answer is exactly
+$M_3(n-2,m)$ for large $n$. An optimizer at rank three can
+be lifted by prescribing two letters. The same argument
+applies for every $m=o(n^3)$, even when $m/n^2$ diverges.
+By complementation the result also gives the score at
+$V_5(n)-m$.
+
+\paragraph{Proof outline.}
+A shifted family can be split at the first letter. When its
+link covers many stars there is enough gain from inserting
+the remaining words into a family of lower rank. With a
+bounded number of stars the cost of decreasing the ground
+size can use up this gain. Sections 3 and 4 treat a single
+decrease and the comparison close to a whole star. Section 5
+combines several small families, one for each possible first
+missing letter. Section 6 proves the rank reduction, and
+Section 7 deduces the inequality for all splits.
+
+\section{Preliminaries}
+Ordinary superadditivity holds at every feasible split,
+\begin{equation}\label{super}
+ M_d(w,s+t)\ge M_d(w,s)+M_d(w,t).
+\end{equation}
+Permute a smaller optimizer so that some member lies outside
+the larger one, then replace the families by their union and
+intersection. The sum of the two edge counts cannot decrease.
+Repeat until the smaller family is empty. The argument works
+with arbitrary starting families, so no simultaneous placement
+of disjoint optimizers is assumed.
+
+A shifted family is closed under decreasing a letter to any
+unused smaller one. Shifting does not decrease the score by
+\cite[Lemma 3.1]{Zeng}. Splitting such a family of rank $r$
+at the first letter gives a link $X$ on deleting that letter
+and a remainder $Y$ avoiding it. Exactly
+\begin{equation}\label{split}
+ e(X)+e(Y)+r|Y|
+\end{equation}
+edges result since each word of $Y$ can replace any one of
+its letters by the first. The first letter has maximum
+frequency by shiftedness.
+
+\paragraph{Estimates used.}
+For a positive integer $i$ let
+\[
+ h_i(x)=\min\{x-x^{1+1/i},1-x-(1-x)^{1+1/i}\}
+ \quad(0\le x\le1),\qquad H_i(x)=h_i(\{x\}),
+\]
+where braces indicate fractional part. The function $h_i$
+is strictly concave, symmetric, with zero endpoints and
+right derivative $1/i$ at zero. Thus $H_i$ is subadditive,
+strictly when neither summand is an integer. This follows
+by using concavity at a sum at most one, and symmetry at a
+sum above one after removing integer parts. We use
+\cite[Theorem 1.1]{Zeng} in the form of
+\cite[Section 3]{Dense}. In rank $R\ge i$ and for
+$x=\Omega(w^i)$, $x=o(w^{i+1})$, put $S_i=w^i/i!$. Then
+\begin{equation}\label{scale}
+ 2 M_R(w,x)=iw(x-S_i H_i(x/S_i))+o(wx).
+\end{equation}
+At $x=o(w)$ use $2M_R(w,x)\le x^2=o(wx)$. In particular
+at $x=o(w^d)$ the values for fixed ranks at least $d$ and
+bounded changes in $w$ agree up to $o(wx)$ by passing to a
+subsequence with a definite scale.
+
+\paragraph{Stars.}
+Write $T_p(w)$ for the size of the union of $p$ stars at
+rank $d$, and $E_p(w)$ for its score. Usually $j=d-1$ and
+\[
+ S=S(w)=\binom{w-1}j,\quad B=B(w)=\binom{w-2}{j-1},
+ \qquad D=D(w)=j(w-d).
+\]
+Thus $S(w)-S(w-1)=B(w)$, $jS=(w-1)B$, and
+\begin{align}
+ T_p(w)&=\sum_{i=0}^{p-1} S(w-i),\notag\\
+ E_p(w)&=\sum_{i=0}^{p-1}\big(D(w-i)/2+di\big)S(w-i).
+ \label{stars}
+\end{align}
+Indeed each word avoiding the first $i$ letters has $di$
+neighbors in the union of their stars.
+
+For $x=o(w^d)$, pass to subsequences so the relative position
+in a step $[T_p,T_{p+1}]$ has a limit. Here $p=o(w)$. We
+use the following descriptions of some optimizer.
+\begin{enumerate}
+\item At a limiting interior position it consists of $p$
+full stars and a part of one further star, with an optimal
+rank $j$ link on the $w-p-1$ other letters.
+\item At $x=T_p+o(S)$ it either contains the $p$ full stars
+or is contained in them, according to the sign of the error.
+\end{enumerate}
+For $d\ge3$ apply \cite[Theorem 1]{Dense} and
+\cite[Theorem 3]{Rows} to the family complement of density
+tending to one. For $d=2$ these statements follow from
+lexicographic optimality in this sparse range by \cite{AK}.
+We also use the insertion estimate of \cite[Section 5]{Dense}.
+At an interior limiting density in rank $j\ge2$ an addition
+of $t=o(w^j)$ gains at least $M_j(w,t)+\tau wt$ for some
+$\tau>0$ when evaluated on $w$ letters. For $j=1$ the same
+estimate follows by counting pairs.
+
+\begin{lemma}[Removal cost]\label{remove}
+Fix $R\ge d\ge1$. If $0<t\le z=o(w^d)$, then
+\[
+ M_R(w,z)-M_R(w,z-t)+M_R(w,t)
+ \le (d-1/2+o(1))wt .
+\]
+\end{lemma}
+\begin{proof}
+We give the active-direction argument of \cite[Section 2]{Rows}
+in the form needed here. Choose a scale $0\le i\le d-1$
+with $t=\Omega(w^i)$ and $t=o(w^{i+1})$. Start in an
+optimizer and remove $t$ words in groups. If the current family
+is $Z$, call a direction active at a word when deleting the
+specified letter leaves a line with at least $\lambda w$
+extensions in $Z$. Here $\lambda>0$ is fixed temporarily.
+
+If a fixed positive fraction of $Z$ has at least $a$ active
+directions, the words of this fraction contain $\Omega(w^a)$
+distinct $a$-sets. Indeed there are at most $R|Z|/(\lambda w)$
+active lines. Within the fraction repeatedly empty originally
+active lines having between one and $\rho w$ surviving members,
+where $\rho>0$ is small enough to leave at least half the
+fraction. From a surviving word, successively change and mark
+$a$ unmarked letters using active directions of each current
+word. Retaining the old letter is permitted. Each step has at
+least $\rho w$ choices and each final marked set determines
+the ordered list up to $a!$ possibilities. In particular
+all but $o(|Z|)$ words have at most $d-1$ active directions,
+since $|Z|=o(w^d)$.
+
+While $u\ge\gamma t$ words still have to be removed, put
+$a=d-i$. A word with fewer than $a$ active directions
+can be removed singly at doubled cost at most
+$2(a-1+R\lambda)w$. Otherwise for each $a$-set $I$ take
+the group of all words containing it. Only $O(|Z|/u)=o(w^a)$
+groups have size above $u$. All but $o(|Z|)$ words belong
+to some group of size at most $u$, by applying the preceding
+argument to any positive fraction left uncovered. By bounded
+multiplicity of incidences there is such a nonempty group
+of mean degree at most $(d-1+R\lambda+o(1))w$. The cut to
+its exterior costs at most $aw$ per word since a member of
+$I$ must leave. The doubled removal cost is the sum of the
+degrees and the cut. In either case it is bounded per word by
+$(2d-1-i+2R\lambda+o(1))w$. Remove the last fewer than
+$\gamma t$ words arbitrarily at doubled cost at most $2Rw$
+each. Apply \eqref{scale} to bound $2M_R(w,t)$ by
+$(i+o(1))wt$, then let $\lambda,\gamma\downarrow0$.
+\end{proof}
+
+\section{Insertion and the cost of a letter}
+In Sections 3 and 4 let $d\ge2$ and $j=d-1$. Assume
+Theorem~\ref{reduction} with target ranks strictly below $d$.
+For target rank one the same conclusion for $m=o(n)$ is
+immediate from a clique through $r-1$ letters. This induction
+convention is used for holes and other errors of size $o(S)$.
+
+We first give a flexible bound in a step of the star sequence. If
+$s+t=o(w^d)$ and an optimizer at $s$ contains $p$ full
+stars, then
+\begin{equation}\label{ins}
+ M_d(w,s+t)\ge M_d(w,s)+dp t+M_d(w-p,t).
+\end{equation}
+The remainder has optimal internal score on the other letters.
+Apply \eqref{super} there and count contacts. If the optimizer
+instead consists of the union of $p$ stars with $o(S)$
+holes, the same inequality holds with a loss $o(t)$.
+Indeed permute an optimum of size $t$ uniformly on the other
+letters and insert it. The expected number of contacts lost
+per word is at most $dw\,o(S)/\binom{w-p}d=o(1)$.
+Averaging proves the bound. More precisely $h$ holes cost
+$O_d(ht/S)$ when $p=o(w)$.
+
+\begin{lemma}\label{dim}
+Put $\Delta_d(w,x)=M_d(w,x)-M_d(w-1,x)$. For
+$0<x=o(w^d)$ one has
+\begin{equation}\label{strong}
+ \Delta_d(w,x)\le j x-\Omega_d(x/w).
+\end{equation}
+If $x/S$ tends to a finite noninteger or to zero, the
+subtracted term can be taken to be $\Omega(x)$, allowing
+dependence on the limit.
+\end{lemma}
+\begin{proof}
+We first need $\Delta_d(w,x)\le(j+o(1))x$.
+In a shifted optimizer each word meets an initial interval
+of $o(w)$ letters, since a word with all letters at least
+$\eta w$ forces $\Omega_\eta(w^d)$ words. Some letter has
+frequency $z\le(j+o(1))x/w$. Splitting at this letter,
+the score is bounded by
+\begin{equation}\label{dimstep}
+ M_d(w-1,x-z)+(w-d)z+M_{d-1}(w-1,z),
+\end{equation}
+since only the words using it can make the $w-d$ exchanges
+out of this link. By \eqref{scale} the last term differs
+from $M_d(w-1,z)$ by $o(wz)$ as $z=o(w^{d-1})$. This and
+\eqref{super} prove the first bound. If $x=o(S)$ every
+word has \emph{two} letters in the initial interval of
+$o(w)$ letters, by holding the first fixed. This improves
+$j$ to $j-1$ up to $o(1)$ in this case.
+
+We may now bound
+\begin{equation}\label{linkloss}
+ M_{d-1}(w-1,z)-M_d(w-1,z)\le(j-1+o(1))z
+\end{equation}
+by prescribing one letter and using the first bound in
+rank $d-1$. At rank one the cost of the ground change is
+zero. We specify the optimizer and the low frequency letter
+more carefully in \eqref{dimstep}.
+
+Suppose $x/S\to p+\theta$ for a fixed integer $p\ge0$ and
+$0<\theta<1$. Use $p$ full stars and a partial one with an
+optimal link chosen to have nonuniform degrees. In that link
+on $w-p-1$ letters, a letter has degree below the average by
+at least $c w^{j-1}$ for fixed $c>0$. For $j=1$ take an
+unused letter. For $j\ge2$ take a shifted optimizer at the
+larger complementary size. By \cite[Section 2]{Dense}, up to
+$o(w^j)$ errors and possible family complementation it is
+complete on a fraction of letters strictly between zero and
+one. The two parts in the model have mean degrees differing
+by a positive multiple of $w^{j-1}$, and their means change
+by $o(w^{j-1})$ under the edits. Complement back if needed.
+All full stars contribute equally on those $w-p-1$ letters.
+Each word meets the $p+1$ designated letters. Thus
+$z\le(j-c')x/w$ for some $c'>0$ and large $w$.
+Equation \eqref{dimstep} gives the claimed strict bound.
+
+Next let $x=T_p+o(S)$ with $p\ge1$ fixed. If $x\le T_p$,
+some letter outside the $p$ has degree at most $jx/(w-p)$.
+Above $T_p$ the residual optimizer at $o(S)$ may be chosen
+shifted, so some letter in it has frequency at most
+$(j-1+o(1))(x-T_p)/(w-p)$ by the two-letter observation.
+The same upper bound $jx/(w-p)$ on $z$ follows. The size
+$x-z$ on $w-1$ letters is within $o(S)$ of $T_p(w-1)$.
+Merge $z$ into it by \eqref{ins} and its version with holes.
+The first dimension bound applied $p$ times gives gain at
+least $(p-o(1))z$ over ordinary superadditivity. With
+\eqref{dimstep} and \eqref{linkloss} this yields
+\[
+ \Delta_d(w,x)\le(w-2-p+o(1))z
+ \le (w-2-p+o(1))\frac{jx}{w-p}.
+\]
+This implies \eqref{strong}.
+
+Finally take $x/S\to\infty$ and let $T_p\le x<T_{p+1}$,
+so $p\sim x/S\to\infty$ and $p=o(w)$. For some optimizer
+and some letter we have
+\begin{equation}\label{average}
+ z\le \frac{jx}{w}\left(1+(1/2+o(1))\,p/w\right).
+\end{equation}
+To see this first count full stars. On any letter beyond the
+first $p$ the degree contributed by them is
+$\sum_{i=0}^{p-1} j S(w-i)/(w-i-1)$, by the successive
+disjoint description. The weighted mean of $i+1$ with these
+weights $S(w-i)$ is $(1/2+o(1))p$. The same formula works
+with $p+1$ in place of $p$. At an interior partial star the
+remainder contributes on average at most $j(x-T_p)/(w-p-1)$
+outside the $p+1$ letters, changing the coefficient of $p/w$
+by $o(1)$ since its relative size is $O(1/p)$. Near an
+endpoint use the adjoining full stars with $o(S)$ holes
+or an $o(S)$ remainder. For holes, average over outside
+letters. Each missing word removes $j$ incidences there
+unless it meets at least two of the stars. A bound by the
+full count of multiple hits alone need not suffice. Instead,
+for any holes the \emph{total} missing outside incidences is
+at least $j$ times their size minus the multiple-hit excess
+among them. We justify control of this excess below.
+For a small positive remainder the two-letter argument
+already suffices.
+
+For $h=o(S)$ holes in a union of $P=p+O(1)$ stars,
+complement the family. It consists of a complete family
+on $w-P$ letters and the $h$ holes outside it. A hole
+meeting the $P$ letters just once has $w-P-d+1$ contacts
+with the complete family, and a multiple hit has none.
+A single link on those $w-P$ letters is feasible. If $z_2$
+counts the multiple hits, optimality gives
+\[
+ (w-P-d+1)z_2
+ \le M_d(w,h)-M_j(w-P,h)=O_d(Ph)
+\]
+by rank reduction at target $j$ and the first dimension
+bound. Thus the incidence excess is $O_d(Ph/w)$, which is
+$o(px/w)$. This proves \eqref{average}. The ground changes
+in passing to $w-1$ letters leave the number of stars for
+$x-z$ asymptotic to $p$. As above merging $z$ gains
+$(1-o(1))pz$ by \eqref{ins} and the first dimension bound.
+Consequently
+\[
+ \Delta_d(w,x)\le (w-(1-o(1))p)z
+ \le jx\big(1-(1/2+o(1))p/w\big).
+\]
+This completes all cases. A uniform positive constant in
+\eqref{strong} follows by taking a sequence on which the
+normalized saving tends to zero if none exists.
+\end{proof}
+
+\section{Comparison at a whole number of stars}
+We detail the narrow case where the leading insertion gain
+may be just the required one. All dimensions in this section
+differ by bounded amounts. Keep $j=d-1$ as before.
+
+\begin{lemma}\label{boundary}
+Fix positive integers $p,a$ and let $w'=w-p+1$. Suppose
+\[
+ s=T_p(w)-h,\quad 0\le h=o(S),\qquad
+ t=T_a(w')+v,\quad |v|=o(S).
+\]
+Then eventually
+\[
+ M_d(w,s+t)\ge M_d(w,s)+M_d(w',t)+(dp-j)t .
+\]
+\end{lemma}
+
+\begin{proof}
+For $h=o(B)$ the loss $O(ht/S)$ in \eqref{ins} is $o(t/w)$.
+The dimension cost of passing from $w'$ to $w-p$ is at
+most $jt-\Omega(t/w)$ by Lemma~\ref{dim}, proving the claim.
+It remains to consider $h=\Omega(B)$.
+
+Write $L(x)=M_j(w,x)$ for nonnegative $x=o(S)$ and
+\[
+ H(x)=D\min(x,0)+L(|x|).
+\]
+The absence of a subscript distinguishes this function
+from the periodic functions $H_i$. For fixed $b\ge1$ and
+$W=w+O(1)$,
+\begin{equation}\label{local}
+ M_d(W,T_b(W)+x)=E_b(W)+H(x)+O(|x|)
+ \qquad (|x|=o(S)).
+\end{equation}
+For $x\ge0$ use nesting, giving an increment
+$dbx+M_d(W-b,x)$. Apply rank reduction at target $j$ and
+the dimension estimate. For $x<0$ complement as in the
+last paragraph of Lemma~\ref{dim}. The extra $-x$ words
+above the complete family have score, after subtracting the
+single-letter contact allowance per word, between
+$M_j(W-b,-x)$ and $M_d(W,-x)$. These both agree with $L(-x)$
+to within $O(|x|)$. Complementing back gives the coefficient
+$d(W-d)-(W-b-d+1)=D+O(1)$ of $x$. This proves \eqref{local}.
+
+Set
+\[
+ U=T_p(w)+T_a(w')-T_{p+a}(w)
+   =\sum_{i=0}^{a-1}B(w'-i)\sim aB,\qquad
+ C=\tfrac12(j-1)wU.
+\]
+We have
+\begin{align}
+ E_{p+a}(w)-E_p(w)-E_a(w')-(dp-j)T_a(w')
+ =-C+o(wB).\label{corner}
+\end{align}
+Indeed compare the last $a$ increments in \eqref{stars}
+with those on $w'$ letters. At each step the smaller
+capacity costs $(jw/2+O(1))B(w'-i)$ and the coefficient
+increases by $dp-j/2$. Subtracting $(dp-j)T_a(w')$ leaves
+$-jwU/2+jT_a(w')/2+O(B)$, as claimed by $jS=(w-1)B$.
+
+Two comparisons will be useful:
+\begin{align}
+ L(U-x)&=C-(j-1)wx+L(x)+o(wB)
+          &&(0\le x\le U),\label{flip}\\
+ L(x)-L(x-U)&\le C+o(wB)
+          &&(U\le x=o(S)).\label{block}
+\end{align}
+For $j=1$ the first follows since $U$ is bounded, and the
+second since $L(x)=\binom x2$ and $x=o(w)$. For $j\ge2$ and
+$x=O(B)$ these follow by \eqref{scale} at scale $j-1$,
+using symmetry and periodicity, since
+$U/(w^{j-1}/(j-1)!)\to a$. Use the degree bound if an
+argument is $o(B)$. For $x/B\to\infty$ in \eqref{block}
+take an optimizer at rank $j$. By the descriptions in
+Section 2 it contains $a$ stars up to $o(B)$ missing words.
+Consider deleting all its words on those stars. Their
+number is $U+o(B)$, since each step has capacity
+$B+O(B/w)$. Their internal score is at most
+$C+o(wB)$ by \eqref{stars} in rank $j$, and their contacts
+with the rest are $O_j(a x)=o(wB)$. If necessary delete
+a further $o(B)$ words at cost $o(wB)$ or retain enough
+of the proposed deletions to remove exactly $U$. This
+proves \eqref{block}.
+
+By \eqref{local} and \eqref{corner}, up to $o(wB)$ the
+surplus in the claim is
+\begin{equation}\label{surplus}
+ -C+Dh+H(v+U-h)-H(v)-L(h).
+\end{equation}
+Here $O(h+|v|+U)=o(wB)$. We show this is at least
+$w\min(h,U)+o(wB)$, which suffices.
+\begin{itemize}
+\item For $v\le0$ put $x=h-v$. By \eqref{super},
+$L(h)+L(-v)\le L(x)$. If $x\le U$, apply \eqref{flip}
+to get at least $wx+o(wB)$. If $x\ge U$, apply
+\eqref{block} to get at least $DU-2C+o(wB)=wU+o(wB)$.
+\item For $v\ge0$ and $h\le U$ use
+$L(v+U-h)\ge L(v)+L(U-h)$ and \eqref{flip}. This gives
+$wh+o(wB)$.
+\item For $v\ge0$ and $h>U$ put $x=h-U$. Replace $L(h)$
+by its upper bound $C+L(x)+o(wB)$ from \eqref{block}.
+For $a'\ge b'\ge0$ in range, by taking complements and
+using \eqref{super} we have
+\[
+ L(a')-L(a'-b')+L(b')\le j(w-j)b'.
+\]
+Apply this with the larger and smaller of $v,x$ respectively.
+In either order the lower bound is $DU-2C+o(wB)$, using
+$j(w-j)=D+O(1)$ and $v+x=o(wB)$.
+\end{itemize}
+This proves the lemma.
+\end{proof}
+
+\section{Combining several sparse families}
+We recall the leading concentration consequence of
+\cite[Section 3]{Dense} in the unweighted case. Suppose $Y$
+has rank $R$, size $z=\Omega(w^i)$ with $z=o(w^{i+1})$,
+where $1\le i\le R-2$. Its ground size is $w+O(1)$ and
+its score is within $o(wz)$ of optimum. Put $Q=w^i/i!$.
+A core is an $(R-i)$-set. Its row consists of all words
+containing it.
+
+\begin{lemma}\label{leading}
+If $z/Q\to q$ is finite, all but $o(z)$ words lie in
+$\lfloor q\rfloor$ rows of size $(1+o(1))Q$ in $Y$ and,
+if $q$ is nonintegral, one further row of size
+$(\{q\}+o(1))Q$ in $Y$. For shifted $Y$ with $z/Q\to\infty$,
+the frequency of the first letter divided by $Q$ also tends
+to infinity.
+\end{lemma}
+\begin{proof}
+Extract every core with at least $\delta Q$ words, with
+$\delta\downarrow0$ sufficiently slowly. There are
+$O_R(z/(\delta Q))=o(w)$ of them. Their pairwise overlaps
+total $O_R((z/(\delta Q))^2Q/w)=o(z)$. Discard overlaps.
+Across these pieces and the unassigned family, edges cost
+$o(wz)$ since a word missing a fixed core has at most $R$
+neighbors containing it. The unassigned words have average
+degree at most $(i-1+o(1))w$ up to $o(wz)$ total error, by
+the active-direction argument in \cite[Section 3]{Dense}.
+Indeed in each rank $i$ link of size $o(w^i)$, a vanishing
+fraction can have $i$ active directions by the marking
+argument of Lemma~\ref{remove}. Summing over the links
+counts each word a bounded number of times.
+
+Measured from $iw$ per word in doubled units and divided
+by $wQ$, the losses are at least $i h_i(u)$ for a piece
+of size $uQ$ by \eqref{scale}, and its scaled size for the
+unassigned part, up to $o(z/Q)$ in total. Use the actual
+row capacity instead of $Q$ in the fractions if necessary.
+The dense errors sum as stated by decreasing $\delta$
+slowly, using uniform additive $o(wQ)$ error even at
+vanishing density by the degree bound.
+
+When $q$ is finite, order the scaled masses decreasingly
+and pass to limits $u_1,u_2,\ldots$. The mass
+$v=q-\sum u_i$ costs at least $v$ since $i h_i(x)/x\to1$
+at zero. This follows by truncating the list and using the
+bound $O(1/b)$ on all masses after position $b$.
+But $iH_i(v)<v$ for $v>0$ and the total allowed loss is
+$iH_i(q)+o(1)$. Subadditivity forces $v=0$ and strictness
+allows at most one nonintegral positive limit, proving the
+first assertion.
+
+For $z/Q\to\infty$ the allowed loss is $o(z/Q)$. Since
+$h_i(u)/u$ is bounded below away from zero off a neighborhood
+of one, there are unboundedly many rows of occupancy at
+least half. In a shifted family the cores of these rows are
+closed under decreases. Indeed the size of the link cannot
+decrease under a downward exchange of a core letter, by
+matching the extensions using the same exchange or leaving
+the word unchanged. A shifted list of cores of size at least
+two with unbounded cardinality has unboundedly many cores
+through the first letter. The maximum final letter tends to
+infinity, and all cores with the first $R-i-1$ letters and
+a last letter up to that maximum are present. Taking any
+fixed number and subtracting their $O(Q/w)$ pairwise
+intersections proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{many}
+Assume rank reduction for target ranks up to and including
+$d$. Fix $b$ and ranks $R_i\ge d+1$ for $1\le i\le b$. Let
+$Y_i$ be shifted families of rank $R_i$ on $w+R_i-d$
+letters with sizes $t_i=o(w^d)$. Suppose for each $i<b$
+that $t_{i+1}$ is at least the frequency of the first
+letter in $Y_i$. Then eventually
+\[
+ M_d\Big(w,\sum_{i=1}^b t_i\Big)\ge
+ \sum_{i=1}^b\big(e(Y_i)+(b-i)t_i\big).
+\]
+In proving Theorem~\ref{reduction} at target $d+1$ we
+will use this lemma only at target $d$.
+\end{lemma}
+
+\begin{proof}
+Induct on $d$, then $b$. For $d=1$ the optimum is a clique.
+Every positive size has only positive sizes after it by
+shiftedness. Thus $\sum_{i<a}t_i t_a\ge\sum_i(b-i)t_i$.
+The case $b=1$ follows from the assumed reduction.
+
+Let $d\ge2$ and $b\ge2$. Suppose the assertion fails on a
+sequence. Write $s=t_b$, $t=\sum_{i<b}t_i>0$.
+If $s+t=o(w^{d-1})$, apply the induction at $d-1,w-1$
+and prescribe a letter. Otherwise take a subsequence so
+that all ratios $t_i/S$ have limits in $[0,\infty]$ and
+$(s+t)/S$ stays bounded below. By induction on $b$ and
+rank reduction for $Y_b$, it suffices to show
+\begin{equation}\label{asym}
+ M_d(w,s+t)\ge M_d(w,s)+M_d(w,t)+t.
+\end{equation}
+
+If an optimizer at $s$ contains $p\ge1$ full stars, combine
+\eqref{ins} with Lemma~\ref{dim} through $p$ dimension
+changes. This gains at least $pt$. If it is within $o(S)$
+holes of $p\ge2$ stars, the loss $o(t)$ is harmless. Hence
+by the descriptions of Section 2 we only need consider
+$s\le S$.
+
+In a violating sequence we have
+\[
+ 0\le M_d(w,s+t)-\sum_i e(Y_i)<b(s+t)=o(wS)
+\]
+by rank reduction for each $Y_i$ and \eqref{super}. In
+particular each group of size $\Omega(S)$ is within
+$o(wS)$ of optimal. We claim all $t_i/S$ have limits at
+most one. Work backwards from $t_b$. A diverging ratio
+forces the next ratio to diverge by Lemma~\ref{leading}.
+A finite limit greater than one forces the next limit to
+be strictly greater than one. Indeed either two full rows
+are through the first letter or one full and a positive
+partial row are through it. A row off that letter of
+positive limiting occupancy forces at least two rows
+through it of at least that occupancy by shiftedness, and
+at most one partial row is permitted. Intersections of
+these fixed rows are negligible. This proves the claim.
+
+Thus $s+t=O(S)$ and the losses in \eqref{scale} add
+without leading slack. Strict subadditivity permits at
+most one ratio with limit strictly between zero and one.
+If $s/S$ has limit less than one, every earlier ratio is
+zero. Indeed a positive earlier limit forces a positive
+next one, and a full row forces a full one through the
+first letter. We must then have $s/S$ tending to an
+interior value with $t=o(S)$. Insert into the partial
+star via the dense insertion estimate of Section 2 at
+rank $j$. By \eqref{scale} the size $t$ values at ranks
+$j,d$ agree up to $o(wt)$, giving \eqref{asym}.
+
+Finally $s/S\to1$ from below. If $t/S$ tends to zero or
+a noninteger, \eqref{ins} with holes and the strict
+$\Omega(t)$ saving of Lemma~\ref{dim} give \eqref{asym}.
+At a positive integer limit $a$ use Lemma~\ref{boundary}
+with $p=1$. This proves the result.
+\end{proof}
+
+\section{Proof of rank reduction}
+\begin{proof}[Proof of Theorem~\ref{reduction}]
+Induct on the target $d$ and then on the starting rank
+$r>d$. For target one use the clique and for target two
+use \cite{Quadratic}. Put
+\[
+ j=d-1,\qquad b=r-j\ge2,\qquad K=n-b+1,
+ \qquad S=\binom{K-1}j .
+\]
+When $m=o(S)$ use reduction at target $j$ in ranks $r,d$.
+Consider a sequence of strict violations with $m=\Omega(S)$.
+Take shifted optimizers and write $s$ for the number of
+words through the first letter, $t=m-s$. By rank induction
+their link has score at most $M_d(K,s)$, with no induction
+needed when $r-1=d$. In particular $t>0$.
+
+\paragraph{Bounded ratios.}
+Suppose violations exist with $m/S$ tending to a finite
+positive limit. Among these sequences choose one minimizing
+the floor of that limit. Pass to further subsequences
+as needed. By Lemma~\ref{leading} all leading mass is on
+full rows and at most one partial row. In this argument
+a full row means occupancy tending to one and a partial
+row means positive limiting occupancy strictly below one.
+Fixed rows have pairwise intersection $o(S)$. A row whose
+core avoids the first letter supplies only $o(S)$ words
+through it. Thus the limits of $s/S$ and $t/S$ are
+respectively the sums of occupancies of the two kinds
+of cores. At least one leading core contains the first
+letter. If $t/S$ has a positive limit then $s/S$ has limit
+at least $b$. Indeed shifting any leading core off the
+first letter onto it in the $b$ possible ways forces $b$
+full rows, since only one partial row is allowed.
+Consequently in all cases the remainder has score at most
+$M_d(K-1,t)$ eventually, by minimality of the limiting floor
+applied at $n-1$, or by reduction at target $j$ for $t=o(S)$.
+We need
+\begin{equation}\label{required}
+ M_d(K,m)\ge M_d(K,s)+M_d(K-1,t)+rt
+\end{equation}
+to contradict \eqref{split}. In one case below we will
+instead use a finer partition.
+
+Let $s/S\to p+\theta$ with $p$ integral, $0\le\theta<1$.
+If $0<\theta<1$ and $t=o(S)$, insert $t$ into the partial
+star after $p$ full ones. Its link at rank $j$ has interior
+density. The gain $\Omega(Kt)$ over superadditivity there
+and \eqref{scale} for the rank change give \eqref{required}.
+
+Suppose $p\ge b$. If the optimizer at $s$ in rank $d$
+contains $p$ stars, apply \eqref{ins} and Lemma~\ref{dim}
+for the $p-1$ changes from $K-1$ to $K-p$. This gains
+at least $(dp-j(p-1))t=(p+j)t\ge rt$. If $s$ is just
+below $T_p(K)$, the loss $o(t)$ is harmless for $p>b$.
+For $p=b$ there can be at most one leading core off the
+first letter. Two distinct such cores give different lists
+of $b$ forced full rows through that letter (their unions
+recover the cores on removing the letter). Thus $t/S$
+has limit at most one. For a limit below one, the strict
+saving $\Omega(t)$ in the dimension bound absorbs $o(t)$.
+At limit one put $w=K$, $w'=K-p+1$. Apply
+Lemma~\ref{boundary} with $a=1$, then bound the difference
+between $M_d(K-1,t)$ and $M_d(w',t)$ by $(p-2)jt$. The
+net gain is at least $(dp-j-(p-2)j)t=rt$. This proves
+\eqref{required} in all these cases.
+
+\paragraph{A common initial set.}
+The remaining bounded case has $\theta=0$ and $1\le p<b$.
+Then $m/S\to p$ since $t=o(S)$. The $p$ full cores share
+the first $h=b-p+1$ letters. In fact if a core omits
+$i\le h$, at least $b-i+1$ of its letters exceed $i$.
+Replacing each in turn by $i$ forces, with the original,
+at least $b-i+2\ge p+1$ full cores.
+
+Repartition the family into the main group through all $h$
+letters and groups $Y_i$ indexed by the first missed letter
+$i\le h$, erasing in each group the earlier prescribed
+letters. Write $x$ for the main size and $u=\sum t_i$ for
+the total of the sizes $t_i=|Y_i|$. Then $u=o(S)$ and
+$u>0$ since $t>0$. Each $Y_i$ is shifted of rank $r-i+1$
+on $n-i$ letters. Its first letter corresponds to $i+1$
+before relabeling, and exchanging that letter for $i$ when
+$i<h$ injects its words using that letter into $Y_{i+1}$.
+Thus the sizes meet the condition of Lemma~\ref{many}
+at target $j$ and ground $K-2$. The edges from $Y_i$ to
+later groups or the main group number $(r-i+1)t_i$ by
+\eqref{split} applied successively. Hence the score outside
+the main group's internal edges, including contacts with
+that group, is at most
+\begin{equation}\label{outside}
+ M_j(K-2,u)+(r-h+1)u=M_j(K-2,u)+(j+p)u .
+\end{equation}
+
+For $p\ge2$ the main rank $j+p-1$ is at least $d$ and
+strictly below $r$, so the main score is at most $M_d(K,x)$
+by rank induction or identity of ranks. Apply \eqref{ins}
+with possible $o(u)$ loss at $p$ stars, and
+$M_d(K-p,u)\ge M_j(K-p-1,u)$ by prescription. Comparing
+with $M_j(K-2,u)$ costs at most $(p-1)(j-1)u$ by
+Lemma~\ref{dim} at rank $j$. The net gain per word over
+that smaller optimum is at least
+\[
+ dp-(p-1)(j-1)-o(1)=j+2p-1-o(1)>j+p,
+\]
+contradicting a violation by \eqref{outside}.
+
+For $p=1$ the main group is on a single $b$-core. Its
+capacity is $S$, degree $D(K)$ and hole count
+$z=S-x=o(S)$. Its score is at most
+\[
+ E_1(K)-D(K)z+M_j(K-1,z).
+\]
+If $u\le z$, fill up to size $x+u$ within this star in
+rank $d$, using optimal holes there. The gain over the
+displayed bound is at least
+\[
+ D(K)u+M_j(K-1,z-u)-M_j(K-1,z),
+\]
+which exceeds \eqref{outside} by Lemma~\ref{remove}.
+If $u\ge z$, use the full star in rank $d$ and add $u-z$
+words through another letter, giving
+\[
+ E_1(K)+d(u-z)+M_j(K-2,u-z).
+\]
+For $z=0$ this gives the desired bound exactly. For $z>0$
+apply Lemma~\ref{remove} at total $u$, decrement $z$ and
+ground $K-2$. The cost of comparing the two grounds in
+$M_j(\cdot,z)$ is $O(z)$ by Lemma~\ref{dim}. This again
+gives a strict improvement, since $D(K)=jK+O(1)$.
+Thus no sequence with bounded ratio violates the theorem.
+
+\paragraph{Unbounded ratios.}
+If any violations remain, take for each offending $n$ the
+smallest violating size up to the one under consideration.
+Necessarily $m/S\to\infty$ after the bounded case. Now
+$s/S\to\infty$ by Lemma~\ref{leading}. The family avoiding
+the first letter has score at most $M_d(K,t)$ by minimality
+at the \emph{same} $n$. An optimizer at $s$ in rank $d$
+has $p\sim s/S$ full stars, with possible $o(S)$ holes,
+by Section 2. Applying \eqref{ins} and Lemma~\ref{dim}
+through $p$ ground changes gives
+\[
+ M_d(K,m)\ge M_d(K,s)+M_d(K,t)+(p-o(1))t .
+\]
+This beats \eqref{split} for $p>r+1$, completing the
+induction.
+\end{proof}
+
+\section{All splits}
+\begin{proof}[Proof of Theorem~\ref{plus}]
+Rank one follows by counting pairs. Assume $d\ge2$ and
+$s\ge t>0$. For $s+t=o(w^d)$ take optimizers at $t,s$
+on $w$ letters and shift them. Attach a first letter to
+each to get shifted rank $d+1$ families on $w+1$ letters
+with the required frequency condition. Lemma~\ref{many}
+is now available through target $d$ by
+Theorem~\ref{reduction}, proving the assertion.
+
+Take subsequences on which $s/V_d(w)$ and $t/V_d(w)$
+have limits. When both limits are positive, strict
+subadditivity of $H_d$ in \eqref{scale} gives gain of
+order $w^{d+1}$, since both limits are below one.
+If the first limit is interior and the second zero,
+apply the dense insertion estimate of Section 2. At first
+limit one, write $a=V_d(w)-s\ge t$. Complementation gives
+\[
+ M_d(w,s+t)-M_d(w,s)-M_d(w,t)
+ =d(w-d)t-M_d(w,a)+M_d(w,a-t)-M_d(w,t).
+\]
+This is at least $(1/2+o(1))wt$ by Lemma~\ref{remove}.
+All cases give the required inequality.
+\end{proof}
+
+\section{Finite comparisons and scope}
+The file \texttt{sparse.csv} contains $10472$ scores including
+zeros and using family complementation to keep one side of
+each size range. It includes ranks $1\le r\le n/2$ through
+dimension thirteen, triples through dimension twenty-two and
+rank four through dimension sixteen. The inputs come from
+integer upper searches on shifted families. The added rank-four
+searches are recorded as values only. The supplied checks
+test consequences of this table, without certifying the input
+optima.
+
+The script \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/checks/sparse.py}{\texttt{sparse.py}} reconstructs the other half,
+adds the elementary rank-one and graph values through
+dimension twenty-two, and performs $5517823$ tests of
+Theorem~\ref{plus}, using $1\le t\le s$. All pass.
+Among $5730$ tests of one step of Corollary~\ref{full}
+at positive sizes in ranks at least three, $27$ disagree.
+All disagreements are in ranks four and five and dimensions
+ten to thirteen. For example
+\[
+ M_4(10,70)=560,\qquad M_3(9,70)=556.
+\]
+The complete family on eight letters gives the larger
+value. The dimension qualification in the corollary matters.
+
+For Lemma~\ref{boundary} the program also checks up to three
+stars on either side and samples perturbations of order
+$B$ in the available dimensions. Of $7087$ comparisons,
+$53$ fail. The first recorded failure is in rank three on
+nine letters with $p=3$, $a=1$, $h=7$, $v=-7$.
+These tests illustrate the finite limitations of an
+asymptotic statement. They give no threshold for the
+theorems. Lean 4.34.1 checks $23$ declarations in
+\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/lean/Sparse.lean}{\texttt{Sparse.lean}} including the separate boundary
+inequalities, insertion accounting and trimming margins.
+The structural statements, the induction and the full
+theorems remain written proofs.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/Exact-Rank-Reduction-for-Sparse-Johnson-Families.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{AK} R. Ahlswede and G. O. H. Katona,
+\href{https://real.mtak.hu/21103/1/paper_37.pdf}{\emph{Graphs with
+maximal number of adjacent pairs of edges}}, Acta Math. Acad.
+Sci. Hungar. \textbf{32} (1978), 97--120.
+\bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
+at positive density in the Kleitman--West problem}, companion
+preprint, 30 December 2026.
+\bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
+of signed orders at positive density}, companion preprint,
+30 December 2026.
+\bibitem{Frequency} R. Gounder and S. Schmidt, \emph{The frequency
+of signed-order failures at every fixed rank}, companion
+preprint, 30 December 2026.
+\bibitem{Quadratic} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{\emph{The Kleitman--West problem in a uniform quadratic range}},
+preprint, version 1.0.0, 30 December 2026.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
+problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}
